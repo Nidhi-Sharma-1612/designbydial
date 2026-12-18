@@ -27,6 +27,8 @@ export type PortfolioProject = {
   scrollImage?: { src: string; width: number; height: number };
   liveUrl?: string;
   featured: boolean;
+  /** Temporarily remove from the site (listing, detail page, sitemap) without deleting the entry. */
+  hidden?: boolean;
 };
 
 export type Testimonial = {

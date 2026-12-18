@@ -1,6 +1,6 @@
 import { PortfolioProject } from "./types";
 
-export const portfolioProjects: PortfolioProject[] = [
+const allPortfolioProjects: PortfolioProject[] = [
   {
     slug: "la-conciergerie-del-sol",
     projectName: "La Conciergerie Del Sol",
@@ -32,6 +32,8 @@ export const portfolioProjects: PortfolioProject[] = [
     scrollImage: { src: "/images/portfolio/rentico-scroll.jpg", width: 900, height: 4418 },
     liveUrl: "https://staywithrentico.com/",
     featured: true,
+    // Hidden: staywithrentico.com is offline (SwiftStay 404) as of Dec 2026.
+    hidden: true,
   },
   {
     slug: "king-rental-homes",
@@ -63,7 +65,7 @@ export const portfolioProjects: PortfolioProject[] = [
     heroImage: "/images/portfolio/xscapecationoasis.jpg",
     scrollImage: { src: "/images/portfolio/xscapecationoasis-scroll.jpg", width: 900, height: 3885 },
     liveUrl: "https://xscapecationoasis.com/",
-    featured: false,
+    featured: true,
   },
   {
     slug: "vacay-to-the-smokies",
@@ -114,6 +116,8 @@ export const portfolioProjects: PortfolioProject[] = [
     featured: false,
   },
 ];
+
+export const portfolioProjects = allPortfolioProjects.filter((p) => !p.hidden);
 
 export function getFeaturedPortfolioProjects() {
   return portfolioProjects.filter((p) => p.featured);
